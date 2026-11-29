@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nisa — Your Bestie</title>
+<meta name="description" content="Planners, reflection cards, flashcards and interactive greeting cards from your digital bestie. Digital goodies by VANTAURA.">
+<meta property="og:title" content="Nisa — Your Bestie">
+<meta property="og:description" content="16 digital goodies by VANTAURA: planners, reflection cards, flashcards and interactive cards.">
+<style>
+:root{
+  --pink:#ff87c5; --lav:#c7a8ff; --lav2:#eee4ff; --yellow:#ffe58b; --ink:#4c3767;
+  --shadow:0 12px 30px rgba(124,76,168,.14);
+  --bg1:#fff8fc; --bg2:#f4edff; --bg3:#effaff; --glow1:#ffe3f2; --glow2:#d9f2ff;
+  --surface:#fff; --card:rgba(255,255,255,.88); --line:#f5c9e5; --muted:#876b98; --link:#b0408a;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#f1e8ff; --bg1:#1d1530; --bg2:#241a3b; --bg3:#16243a; --glow1:#46204a; --glow2:#1b3a57;
+  --surface:#2d2147; --card:rgba(45,33,71,.9); --line:#5b3f7f; --muted:#bfa8d9; --link:#ff9fd3; --shadow:0 12px 30px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ink:#f1e8ff; --bg1:#1d1530; --bg2:#241a3b; --bg3:#16243a; --glow1:#46204a; --glow2:#1b3a57;
+  --surface:#2d2147; --card:rgba(45,33,71,.9); --line:#5b3f7f; --muted:#bfa8d9; --link:#ff9fd3; --shadow:0 12px 30px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background-color:var(--bg1);
+ background:radial-gradient(circle at 10% 5%,var(--glow1) 0,transparent 28%),
+ radial-gradient(circle at 90% 15%,var(--glow2) 0,transparent 30%),linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 28px,1040px);margin:auto}
+header{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:1px;font-size:1.1rem;line-height:1.1}
+.logo span{color:#d747a0}
+.logo small{display:block;font-size:.62rem;letter-spacing:2px;font-weight:700;color:var(--muted)}
+.pill{background:var(--surface);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 4px 10px #f5c9e533}
+.hero{position:relative;overflow:hidden;margin:10px auto 18px;padding:clamp(25px,5vw,54px);
+ border:2px solid white;border-radius:34px;background:linear-gradient(135deg,#ffc9e7,#d9c4ff 52%,#c6edff);
+ box-shadow:var(--shadow);text-align:center;color:#4c3767}
+.hero:before,.hero:after{content:"✦";position:absolute;color:white;text-shadow:0 3px 8px #b68ad9;font-size:3rem}
+.hero:before{top:18px;left:22px;transform:rotate(-12deg)}.hero:after{right:24px;bottom:22px;transform:rotate(15deg)}
+.kicker{display:inline-block;background:#fff8;border:1px solid white;border-radius:999px;padding:8px 13px;font-weight:bold}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:.95;margin:20px 0 12px;color:#fff;text-shadow:0 4px 0 #e783c5,0 8px 18px #9b65bb55}
+.hero p{max-width:600px;margin:12px auto;line-height:1.6;font-size:1.05rem}
+.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:999px;font-weight:900;border:2px solid white;box-shadow:0 5px 0 rgba(116,74,150,.12);transition:.15s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.pink{background:linear-gradient(#ffb9df,#ff87c5);color:#71365e}
+.btn.white{background:#fff;color:#7854a7}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px}
+.perks span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.84rem;font-weight:700}
+nav.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:14px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+nav.cats:before{content:"";position:absolute;inset:0 -14px;background:linear-gradient(var(--bg1),var(--bg1));opacity:.9;z-index:-1}
+nav.cats a{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:800;font-size:.88rem;white-space:nowrap}
+nav.cats a:hover{background:var(--lav2);color:#4c3767}
+.section-head{text-align:center;margin:36px 0 18px}
+.section-head h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:0 0 8px}
+.section-head p{margin:0 auto;max-width:560px;opacity:.85;line-height:1.5}
+.sticker{display:inline-block;background:var(--yellow);border:2px solid white;padding:8px 13px;border-radius:18px;transform:rotate(-3deg);font-weight:800;box-shadow:0 5px 12px #b48a4433;color:#4c3767;margin-bottom:12px}
+.sub{margin:26px 0 12px;font-size:1.1rem;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--surface);border-radius:26px;padding:14px 14px 19px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cover{position:relative;height:118px;border-radius:20px;display:grid;place-items:center;margin-bottom:13px;
+ background:linear-gradient(145deg,#fff,#f4ddff);box-shadow:inset 0 2px 5px #fff,0 8px 12px #b79ad633}
+.cover .e{font-size:3.2rem;filter:drop-shadow(0 4px 6px #9b65bb55)}
+.cover .star{position:absolute;top:9px;left:9px;background:var(--yellow);color:#4c3767;font-size:.72rem;padding:4px 9px;border-radius:999px;border:1.5px solid #fff;font-weight:900}
+.cover .tag{position:absolute;bottom:8px;right:10px;font-style:normal;font-size:.72rem;font-weight:800;background:#fffc;color:#4c3767;padding:3px 9px;border-radius:999px}
+.card.blue .cover{background:linear-gradient(145deg,#fff,#d7f1ff)}
+.card.yellow .cover{background:linear-gradient(145deg,#fff,#fff0b7)}
+.card.pinkish .cover{background:linear-gradient(145deg,#fff,#ffd8ed)}
+.card.lavender .cover{background:linear-gradient(145deg,#fff,#e7d9ff)}
+.card h3{margin:2px 4px 8px;font-size:1.08rem;line-height:1.25}
+.card p{margin:0 4px 16px;line-height:1.5;font-size:.93rem}
+.buy{margin-top:auto;padding:0 4px}
+.price{font-weight:800;font-size:1.02rem;margin:0 0 10px}.price span{font-weight:400;color:var(--muted);font-size:.82rem}
+.card .btn{width:100%;font-size:.9rem}
+.wa{display:block;text-align:center;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--link)}
+.wa:hover{text-decoration:underline}
+.group{border:2px dashed var(--line);border-radius:30px;padding:clamp(12px,3vw,22px);margin-top:6px;background:var(--card)}
+.group>.intro{margin:0 4px 16px;line-height:1.55;text-align:center}
+.card.wide{grid-column:1/-1}
+@media(min-width:700px){.card.wide{flex-direction:row;gap:20px;align-items:stretch}.card.wide .cover{width:36%;height:auto;margin:0}.card.wide>div.body{flex:1;display:flex;flex-direction:column}}
+.chat{margin:40px 0 30px;padding:clamp(24px,5vw,40px);border:2px solid white;border-radius:30px;background:linear-gradient(135deg,#c9eaff,#d9c5ff 60%,#ffcce8);box-shadow:var(--shadow);text-align:center;color:#4c3767}
+.chat h2{margin:0 0 10px;font-size:clamp(1.6rem,5vw,2.4rem)}
+.chat p{max-width:580px;margin:0 auto 18px;line-height:1.6}
+.chat .btn{background:#fff;color:#6b438e}
+footer{text-align:center;padding:24px 0 35px;font-size:.9rem}
+footer .small{font-size:.8rem;opacity:.75;margin-top:8px}
+footer a{text-decoration:underline;font-weight:700}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media(max-width:520px){header{padding:14px 0}.hero{border-radius:25px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">N I S A <span>♡</span><small>BY VANTAURA</small></div>
+  <a class="pill" href="https://wa.me/6285894051424" target="_blank" rel="noopener">Chat your bestie ↗</a>
+</header>
+
+<section class="hero">
+  <span class="kicker">♡ your digital bestie ♡</span>
+  <h1>Hi, bestie!</h1>
+  <p>A little corner for digital goodies, thoughtful tools and tiny ideas that make everyday life a bit easier. 16 goodies by VANTAURA, made to plan, learn, reflect and say hi with.</p>
+  <div class="hero-buttons">
+    <a class="btn pink" href="#planners">Explore the goodies ✨</a>
+    <a class="btn white" href="https://wa.me/6285894051424" target="_blank" rel="noopener">Let’s chat 💬</a>
+  </div>
+</section>
+<div class="perks"><span>⚡ Instant download</span><span>🌐 Opens in your browser</span><span>📦 Digital only, nothing shipped</span></div>
+
+<nav class="cats" aria-label="Catalog categories">
+  <a href="#planners">🗓️ Planners</a>
+  <a href="#reflection">🪞 Think Again</a>
+  <a href="#learn">🐵 Flashcards</a>
+  <a href="#cards">💌 Cards &amp; Experiences</a>
+  <a href="#help">💬 Chat</a>
+</nav>
+
+<div class="section-head" id="planners">
+  <span class="sticker">Made with a little love ♡</span>
+  <h2>🗓️ Planners</h2>
+  <p>Plan your days, goals and habits your way.</p>
+</div>
+<section class="grid" id="g-planners"></section>
+
+<div class="section-head" id="reflection">
+  <h2>🪞 Think Again — Reflection Cards</h2>
+  <p>Bilingual (Bahasa Indonesia &amp; English) cards for looking inward. Take one level at a time, or get the whole journey.</p>
+</div>
+<section class="group"><p class="intro">Three levels, one journey: Awakening, Deconstruction and Reconstruction. Pick a single level or the complete collection.</p>
+<div class="grid" id="g-reflection"></div></section>
+
+<div class="section-head" id="learn">
+  <h2>🐵 Educational Flashcards</h2>
+  <p>Cute Universe A–Z flashcards for little learners.</p>
+</div>
+<section class="grid" id="g-learn"></section>
+
+<div class="section-head" id="cards">
+  <h2>💌 Greeting Cards &amp; Interactive Experiences</h2>
+  <p>Send a little joy, one animated card at a time.</p>
+</div>
+<h3 class="sub">🎄 Christmas</h3>
+<section class="grid" id="g-christmas"></section>
+<h3 class="sub">💕 Love &amp; Friendship</h3>
+<section class="grid" id="g-love"></section>
+<h3 class="sub">🧧 Lunar New Year</h3>
+<section class="grid" id="g-lunar"></section>
+
+<p style="text-align:center;margin:26px 0 0"><a class="btn white" style="background:var(--surface);color:var(--ink)" href="https://vantaura.gumroad.com" target="_blank" rel="noopener">See everything on Gumroad ↗</a></p>
+
+<section class="chat" id="help">
+  <span class="sticker">No awkward questions, okay? ♡</span>
+  <h2>Need a little help, bestie?</h2>
+  <p>Want to ask about a product, need a recommendation, or want to know more about the curhat &amp; support service? Every goodie here is also available on my WhatsApp Business, so you can order there too. Come say hi!</p>
+  <a class="btn" href="https://wa.me/6285894051424" target="_blank" rel="noopener">Let’s chat on WhatsApp 💬 ↗</a>
+</section>
+
+<footer>
+  <div><strong>Nisa — Your Bestie ♡</strong></div>
+  <div>Plan • Create • Grow Together</div>
+  <div class="small">Digital goodies by VANTAURA · <a href="https://vantaura.gumroad.com" target="_blank" rel="noopener">vantaura.gumroad.com</a></div>
+</footer>
+</div>
+
+<script>
+const G="https://vantaura.gumroad.com/l/", WA="https://wa.me/6285894051424";
+// Official catalog: 16 products. [section, emoji, tone, tag, name, price, note, description, slug, featured, wide]
+const P=[
+["planners","🗓️","pinkish","Planner","Productivity Planner","$5.99","","Two themes in one file, Dark Feminine and Vintage, for SMART goals, to-dos and weekly, monthly and annual plans.","ywhvvd"],
+["planners","👑","blue","Planner","Main Character — Daily Schedule Planner","$4.99","","Map your day, set a daily intention, track monthly goals and run a built-in 25-minute focus timer.","svvmcp"],
+["planners","☀️","lavender","Planner","THE LIGHT EDITION","$7.99","","A calm, minimalist all-in-one planner for goals, habits, finances and everyday life.","xgmejc"],
+["planners","🖤","yellow","Planner","THE BLACK EDITION","$14.99","","The Art of Taking Control — an all-in-one personal system with themes, JSON backup and print-ready pages.","ugshi",1],
+["reflection","🌅","blue","Level I","THINK AGAIN — Level I: The Awakening","$2.99","","The first step of the Think Again reflection series. Bilingual cards (Bahasa Indonesia &amp; English).","yjnax"],
+["reflection","🧩","lavender","Level II","THINK AGAIN — Level II: The Deconstruction","$5.99","","The second step of the Think Again reflection series. Bilingual cards (Bahasa Indonesia &amp; English).","hnpgl"],
+["reflection","🌱","yellow","Level III","THINK AGAIN — Level III: The Reconstruction","$7.99","","The third step of the Think Again reflection series. Bilingual cards (Bahasa Indonesia &amp; English).","rqycxp"],
+["reflection","🪞","pinkish","Complete","THINK AGAIN — The Complete Reflection Collection","$11.99+","pay what you want · $11.99 minimum","Awakening, Deconstruction and Reconstruction together. 90 bilingual cards (Bahasa Indonesia &amp; English).","nelebm",1,1],
+["learn","🐵","blue","A–Z","Cute Universe Animal Alphabet A–Z","$3.99","","A–Z animal flashcards for little learners. Tap, flip, guess and collect stars.","xchbrm"],
+["learn","🍓","pinkish","A–Z","N12 Cute Universe — My First Fruit Adventure A–Z","$3.99","","A–Z fruit flashcards for little learners, from the Cute Universe series.","rjjhwi"],
+["christmas","✨","lavender","Christmas","Christmas Magic — The Magical Christmas Experience","$4.99","","A magical interactive Christmas experience to share with someone special.","eiohpb",1],
+["christmas","🎄","pinkish","Christmas","Christmas, Wrapped — Interactive Greeting Card","$3.99","","Interactive Christmas greetings with an animated envelope, five themes, falling snow and a shareable link.","qgejgc"],
+["christmas","😂","yellow","Christmas","Ho Ho Hold On! — Funny Interactive Christmas Card","$2.99","","A funny interactive Christmas card that’s sure to get a smile.","qudgwv"],
+["christmas","💌","blue","Christmas","Interactive Christmas Card","$2.99","","A festive Christmas card in Bahasa Indonesia (Kartu Natal Interaktif) with an animated envelope, four themes, snow and music.","xdtcp"],
+["love","💕","pinkish","Love","Love in the Air — Interactive Love & Friendship Card","$3.99","","An interactive card for the people you love, partners and besties alike.","iommga"],
+["lunar","🧧","yellow","Lunar New Year","Lunar Fortune — Interactive Lunar New Year Experience","$3.99","","An interactive Lunar New Year experience to share good fortune.","inzokb"]
+];
+const esc=s=>s.replace(/&(?!amp;)/g,"&amp;");
+P.forEach(([sec,emoji,tone,tag,name,price,note,desc,slug,feat,wide],i)=>{
+  const n=esc(name), q=encodeURIComponent("Hi Nisa, aku mau tanya soal "+name.replace(/&amp;/g,"&")+" 💗");
+  const btn=i%2?"white":"pink";
+  const body=`<h3>${n}</h3><p>${desc}</p><div class="buy"><div class="price">${price} <span>· ${note||"instant download"}</span></div>`+
+    `<a class="btn ${btn}" href="${G+slug}" target="_blank" rel="noopener">Get it on Gumroad ↗</a>`+
+    `<a class="wa" href="${WA}?text=${q}" target="_blank" rel="noopener">Order via WhatsApp 💬</a></div>`;
+  const cover=`<div class="cover" aria-hidden="true"><span class="e">${emoji}</span>${feat?'<b class="star">⭐ Featured</b>':''}<i class="tag">${tag}</i></div>`;
+  const el=document.createElement("article");
+  el.className="card "+tone+(wide?" wide":"");
+  el.dataset.slug=slug;
+  el.innerHTML=cover+(wide?`<div class="body">${body}</div>`:body);
+  document.getElementById("g-"+sec).appendChild(el);
+});
+</script>
+<noscript><p style="text-align:center">Please enable JavaScript to see the catalog, or visit <a href="https://vantaura.gumroad.com">vantaura.gumroad.com</a>.</p></noscript>
+</body>
+</html>
